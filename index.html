@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairosからのご提案｜記事LP制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F3EE;
+    --paper-deep:#EDEAE2;
+    --ink:#1A2238;
+    --ink-soft:#2B3350;
+    --orange:#FF5A36;
+    --yellow:#FFD23F;
+    --teal:#2F8F9D;
+    --slate:#7C8394;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.5;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  section{position:relative;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:96px 0 80px;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(26,34,56,0.08) 1px, transparent 1.5px);
+    background-size:22px 22px;
+    background-color:var(--paper);
+    position:relative;
+  }
+  .hero .wrap{
+    display:flex;
+    align-items:center;
+    gap:56px;
+  }
+  .hero-left{flex:1 1 480px;min-width:280px;}
+  .hero-right{flex:1 1 420px;min-width:280px;}
+
+  .tagline{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--ink);
+    background:var(--white);
+    border:1px solid var(--ink);
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:28px;
+  }
+  .tagline::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--orange);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-size:clamp(30px, 4.4vw, 50px);
+    font-weight:900;
+    color:var(--ink);
+    margin-bottom:24px;
+  }
+  .mark{
+    position:relative;
+    white-space:nowrap;
+  }
+  .mark span{
+    position:relative;
+    z-index:1;
+    background-image:linear-gradient(180deg, transparent 62%, var(--yellow) 62%);
+    padding:0 2px;
+  }
+
+  .hero p.lead{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:44ch;
+    margin-bottom:32px;
+  }
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .pill{
+    font-size:12.5px;
+    padding:8px 14px;
+    border-radius:8px;
+    background:var(--white);
+    border:1px solid rgba(26,34,56,0.15);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .pill b{color:var(--orange);}
+
+  /* mockup card */
+  .mock-wrap{position:relative;}
+  .mock{
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:0 24px 50px -18px rgba(26,34,56,0.35);
+    overflow:hidden;
+    transform:rotate(1.5deg);
+    border:1px solid rgba(26,34,56,0.08);
+  }
+  .mock-bar{
+    display:flex;
+    gap:6px;
+    padding:12px 14px;
+    background:var(--paper-deep);
+    border-bottom:1px solid rgba(26,34,56,0.08);
+  }
+  .mock-bar span{width:9px;height:9px;border-radius:50%;}
+  .mock-bar span:nth-child(1){background:#FF5F57;}
+  .mock-bar span:nth-child(2){background:#FEBC2E;}
+  .mock-bar span:nth-child(3){background:#28C840;}
+  .mock-body{padding:26px 24px 30px;}
+  .mock-tag{
+    font-size:11px;
+    color:var(--teal);
+    font-weight:700;
+    letter-spacing:0.06em;
+    margin-bottom:8px;
+  }
+  .mock-title{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:900;
+    font-size:19px;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+  .mock-line{
+    height:9px;
+    background:#E7E4DC;
+    border-radius:4px;
+    margin-bottom:8px;
+  }
+  .mock-line.w80{width:80%;}
+  .mock-line.w95{width:95%;}
+  .mock-line.w60{width:60%;}
+  .mock-line.highlight{
+    background:var(--yellow);
+    width:70%;
+    height:12px;
+  }
+  .mock-cta{
+    margin-top:20px;
+    display:inline-block;
+    background:var(--orange);
+    color:var(--white);
+    font-weight:700;
+    font-size:13px;
+    padding:12px 26px;
+    border-radius:999px;
+    box-shadow:0 0 0 0 rgba(255,90,54,0.5);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,90,54,0.45);}
+    70%{box-shadow:0 0 0 14px rgba(255,90,54,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,90,54,0);}
+  }
+
+  .stamp{
+    position:absolute;
+    top:-18px;
+    right:-14px;
+    width:104px;height:104px;
+    border-radius:50%;
+    border:2px solid var(--orange);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--orange);
+    font-weight:700;
+    font-size:12px;
+    transform:rotate(-14deg);
+    background:rgba(255,255,255,0.85);
+    letter-spacing:0.05em;
+    line-height:1.4;
+  }
+
+  /* ===== UNDERSTANDING ===== */
+  .understand{
+    background:var(--ink);
+    color:var(--white);
+    padding:88px 0;
+  }
+  .understand .tag-label{
+    font-size:12px;
+    color:var(--yellow);
+    letter-spacing:0.15em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .understand h2{
+    font-size:clamp(24px,3.4vw,34px);
+    font-weight:900;
+    margin-bottom:44px;
+    max-width:22ch;
+  }
+  .u-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  .u-item{
+    background:var(--ink-soft);
+    border-radius:12px;
+    padding:22px 22px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .u-check{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    color:var(--white);
+    margin-top:2px;
+  }
+  .u-item p{font-size:14.5px;color:#D7DAE4;}
+
+  /* ===== VALUE ===== */
+  .value{padding:96px 0;}
+  .section-head{
+    text-align:center;
+    margin-bottom:56px;
+  }
+  .section-head .tag-label{
+    font-size:12px;
+    color:var(--orange);
+    letter-spacing:0.15em;
+    display:block;
+    margin-bottom:12px;
+  }
+  .section-head h2{
+    font-size:clamp(24px,3.6vw,36px);
+    font-weight:900;
+  }
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid rgba(26,34,56,0.08);
+    border-radius:14px;
+    padding:28px 24px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 30px -18px rgba(26,34,56,0.3);
+  }
+  .card .num{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color:var(--slate);
+    margin-bottom:14px;
+    display:block;
+  }
+  .card .icon{
+    width:44px;height:44px;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--teal), var(--ink));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    color:var(--white);
+    margin-bottom:16px;
+  }
+  .card h3{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .card p{
+    font-size:13.8px;
+    color:var(--slate);
+  }
+  .card.wide{grid-column:span 1;}
+
+  /* ===== PROCESS ===== */
+  .process{
+    background:var(--paper-deep);
+    padding:96px 0;
+  }
+  .timeline{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    margin-top:60px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:20px;
+    left:0;right:0;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--ink) 0 8px, transparent 8px 16px);
+    opacity:0.3;
+  }
+  .t-step{
+    flex:1;
+    text-align:center;
+    position:relative;
+    padding:0 8px;
+  }
+  .t-dot{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--white);
+    border:2px solid var(--orange);
+    color:var(--orange);
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+    position:relative;
+    z-index:1;
+  }
+  .t-step h4{
+    font-size:14.5px;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .t-step span{
+    font-size:12px;
+    color:var(--teal);
+    font-family:'Space Mono', monospace;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    background:linear-gradient(120deg, var(--ink) 0%, #223055 55%, var(--teal) 130%);
+    color:var(--white);
+    padding:100px 0;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::after{
+    content:"";
+    position:absolute;
+    width:600px;height:600px;
+    background:radial-gradient(circle, rgba(255,90,54,0.25), transparent 70%);
+    top:-200px;right:-150px;
+  }
+  .closing h2{
+    font-size:clamp(26px,4vw,42px);
+    font-weight:900;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .closing p{
+    font-size:15px;
+    color:#DCE0EA;
+    max-width:44ch;
+    margin:0 auto 36px;
+    position:relative;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--orange);
+    color:var(--white);
+    font-weight:700;
+    font-size:16px;
+    padding:18px 46px;
+    border-radius:999px;
+    box-shadow:0 14px 30px -10px rgba(255,90,54,0.6);
+    position:relative;
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .note{
+    margin-top:20px;
+    font-size:12.5px;
+    color:#B7BEDA;
+    font-family:'Space Mono', monospace;
+  }
+
+  footer{
+    background:var(--ink);
+    color:#8A90A8;
+    text-align:center;
+    padding:26px 0;
+    font-size:12px;
+    letter-spacing:0.05em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .hero .wrap{flex-direction:column;}
+    .hero{padding:72px 0 56px;}
+    .u-grid{grid-template-columns:1fr;}
+    .card-grid{grid-template-columns:repeat(2,1fr);}
+    .timeline{flex-direction:column;gap:30px;align-items:flex-start;}
+    .timeline::before{
+      top:0;bottom:0;left:20px;right:auto;width:2px;height:auto;
+      background:repeating-linear-gradient(180deg, var(--ink) 0 8px, transparent 8px 16px);
+    }
+    .t-step{display:flex;align-items:center;gap:16px;text-align:left;padding:0;}
+    .t-dot{margin:0;}
+  }
+  @media (max-width:560px){
+    .card-grid{grid-template-columns:1fr;}
+    .stamp{width:84px;height:84px;font-size:10.5px;right:-6px;top:-14px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-left">
+        <span class="tagline mono">KAIROS PROPOSAL — 記事LP制作</span>
+        <h1>広告の入口に、<br>最短距離で<span class="mark"><span>刺さる記事</span></span>を。</h1>
+        <p class="lead">
+          参考LPの「勝ちパターン」を壊さず継承しながら、AIと人の手で速く、正確に量産する。
+          アドマケ様の記事LP制作を、Kairosがお手伝いします。
+        </p>
+        <div class="pill-row">
+          <span class="pill mono">初稿 <b>最短24h</b></span>
+          <span class="pill mono">予算感 <b>¥11,000〜</b></span>
+          <span class="pill mono">継続案件 <b>大歓迎</b></span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="mock-wrap">
+          <div class="stamp mono">SPEED<br>対応可</div>
+          <div class="mock">
+            <div class="mock-bar"><span></span><span></span><span></span></div>
+            <div class="mock-body">
+              <div class="mock-tag">広告LP ／ 訴求：ビフォーアフター型</div>
+              <div class="mock-title">「その悩み、○○日で変わるかも」</div>
+              <div class="mock-line w95"></div>
+              <div class="mock-line w80"></div>
+              <div class="mock-line highlight"></div>
+              <div class="mock-line w60"></div>
+              <a class="mock-cta">今すぐ詳細を見る ▶</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UNDERSTANDING ===== -->
+  <section class="understand">
+    <div class="wrap">
+      <span class="tag-label mono">案件理解</span>
+      <h2>ご依頼内容、拝見しました。<br>これは「スピード」と「型」の勝負ですね。</h2>
+      <div class="u-grid">
+        <div class="u-item">
+          <div class="u-check">✓</div>
+          <p>ベースとなる参考記事LP（構成・デザイン・訴求導線）が既にあり、それを踏襲した量産対応が求められている。</p>
+        </div>
+        <div class="u-item">
+          <div class="u-check">✓</div>
+          <p>アドアフィリ特有の「離脱させない導線」「訴求の順番」を理解した経験者による制作が必要。</p>
+        </div>
+        <div class="u-item">
+          <div class="u-check">✓</div>
+          <p>AI活用OKとのことなので、生成AIで下地の速度を最大化しつつ、人の目でクオリティを担保する体制が有効。</p>
+        </div>
+        <div class="u-item">
+          <div class="u-check">✓</div>
+          <p>「継続依頼あり」を見据え、毎回ゼロから作るのではなく、型化・仕組み化して再現性を高める視点が重要。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUE ===== -->
+  <section class="value">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label mono">KAIROS の提供価値</span>
+        <h2>速さも、精度も。両立させます。</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <span class="num mono">01</span>
+          <div class="icon">◇</div>
+          <h3>参考LPの解体・型化</h3>
+          <p>構成・デザイン・訴求導線を分解し、勝ちパターンをテンプレート化。次回以降の量産速度も上げます。</p>
+        </div>
+        <div class="card">
+          <span class="num mono">02</span>
+          <div class="icon">⚡</div>
+          <h3>AI×人力のハイブリッド制作</h3>
+          <p>生成AIで下地・初稿を高速作成し、コピーとCV導線は人の目で仕上げる。速さと精度を両立します。</p>
+        </div>
+        <div class="card">
+          <span class="num mono">03</span>
+          <div class="icon">⏱</div>
+          <h3>スピード納品</h3>
+          <p>初稿は最短24時間〜、修正依頼にも即日対応。広告の出稿スケジュールを止めません。</p>
+        </div>
+        <div class="card">
+          <span class="num mono">04</span>
+          <div class="icon">✎</div>
+          <h3>CVR視点のライティング</h3>
+          <p>ボタン文言・訴求の順番・離脱ポイントを、アドアフィリの現場視点で設計・調整します。</p>
+        </div>
+        <div class="card">
+          <span class="num mono">05</span>
+          <div class="icon">↻</div>
+          <h3>継続・量産に強い体制</h3>
+          <p>複数パターンのA/Bテスト用LPにも対応できるよう、フローとテンプレートを最初から仕組み化します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label mono">進め方</span>
+        <h2>ご相談から納品まで、最短5ステップ</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-step">
+          <div class="t-dot mono">01</div>
+          <h4>ヒアリング</h4>
+          <span>即日〜</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot mono">02</div>
+          <h4>参考LP確認・構成すり合わせ</h4>
+          <span>当日中</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot mono">03</div>
+          <h4>AI下地生成＋人手仕上げ</h4>
+          <span>〜24h</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot mono">04</div>
+          <h4>フィードバック反映</h4>
+          <span>即日対応</span>
+        </div>
+        <div class="t-step">
+          <div class="t-dot mono">05</div>
+          <h4>納品／継続運用のご相談</h4>
+          <span>随時</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section class="closing">
+    <div class="wrap">
+      <h2>まずは1本、<br>試してみませんか。</h2>
+      <p>参考LPを拝見させていただければ、24時間以内に初稿イメージをご提案できます。継続的な量産体制のご相談も歓迎です。</p>
+      <a class="cta-btn" href="#">Kairosに相談してみる</a>
+      <div class="note mono">RESPONSE: FAST ／ BUDGET: FLEXIBLE ／ CONTINUOUS: WELCOME</div>
+    </div>
+  </section>
+
+  <footer>
+    © Kairos — Web制作・システム開発チーム ｜ 本ページは案件へのご提案として作成しています。
+  </footer>
+
+</body>
+</html>
